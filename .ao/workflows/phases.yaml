@@ -1,0 +1,247 @@
+phases:
+
+  # ─── DAILY WASTE SCAN PHASES ───────────────────────────────────────────
+
+  scan-inventory:
+    mode: command
+    command:
+      program: bash
+      args: ["-c", "scripts/validate-inventory.sh"]
+      cwd_mode: project_root
+      timeout_secs: 60
+    capabilities:
+      mutates_state: false
+      writes_files: false
+
+  categorize-urgency:
+    mode: agent
+    agent: inventory-scanner
+    directive: |
+      Today's date is available via the `date` command. Scan all items in
+      data/inventory/current-stock.json. For each item compute days remaining
+      to expiry (expiry_date minus today). Apply temperature adjustments from
+      data/inventory/temperature-log.json using the temperature_sensitivity_factor
+      from config/shelf-life-models.yaml for each food category.
+
+      Bucket each item into urgency tiers:
+        - critical: 0-1 days remaining
+        - urgent:   2-3 days remaining
+        - watch:    4-5 days remaining
+        - safe:     6-14 days remaining
+        - fresh:    15+ days remaining
+
+      Write output to data/urgency/urgency-YYYY-MM-DD.json (use today's date).
+      Include a summary count per tier in the output.
+    capabilities:
+      mutates_state: true
+      writes_files: true
+
+  predict-spoilage:
+    mode: agent
+    agent: spoilage-predictor
+    directive: |
+      Load data/urgency/urgency-YYYY-MM-DD.json (today's date). For items
+      in the critical, urgent, and watch tiers, apply the shelf-life models
+      from config/shelf-life-models.yaml and temperature history from
+      data/inventory/temperature-log.json.
+
+      Calculate cumulative temperature stress for each item's storage zone:
+        stress_hours = sum of hours where zone_temp > category_threshold
+        adjusted_days_remaining = label_days_remaining - (stress_hours × sensitivity_factor / 24)
+
+      Check memory MCP for any stored patterns for each food category
+      (e.g., historical early-spoilage offsets). Apply those patterns
+      to further refine predictions.
+
+      Assign confidence level:
+        - high: temperature data complete, model well-calibrated for category
+        - medium: minor data gaps but reasonable estimate
+        - low: temperature data missing >24h or no model data for category
+
+      Write data/predictions/spoilage-YYYY-MM-DD.json. Store new observations
+      to memory MCP (key: "spoilage_pattern_{category}").
+    capabilities:
+      mutates_state: true
+      writes_files: true
+    retry_policy:
+      max_attempts: 2
+      on_failure: skip
+
+  route-actions:
+    mode: agent
+    agent: action-router
+    directive: |
+      Read data/predictions/spoilage-YYYY-MM-DD.json (today's date).
+      Assign an action to every item using these rules:
+        - adjusted_days > 5:     sell_full_price
+        - adjusted_days 3-5:     markdown (apply tiers from config/markdown-rules.yaml)
+        - adjusted_days 1-2:     donate (check food bank capacity in config/food-bank-partners.yaml)
+                                  → if no capacity or cold chain broken: markdown_75
+        - adjusted_days <= 0:    compost
+        - cold_chain_broken AND category in [meat-seafood, dairy, deli-prepared]: compost
+
+      Calculate per-item value recovery and aggregate totals.
+
+      Emit verdict=proceed if all critical/urgent items are assigned high or medium confidence.
+      Emit verdict=rework if >20% of critical/urgent items are low confidence — list the
+      specific items and the missing data needed (e.g., "zone B temperature log has 36h gap").
+
+      Write data/actions/actions-YYYY-MM-DD.json with the full action plan and summary.
+    decision_contract:
+      required_fields:
+        - verdict
+        - reasoning
+        - actions_summary
+        - total_items_routed
+        - estimated_value_recovered
+        - estimated_meals_donated
+        - confidence
+    capabilities:
+      mutates_state: true
+      writes_files: true
+
+  coordinate-donations:
+    mode: agent
+    agent: donation-coordinator
+    directive: |
+      Read data/actions/actions-YYYY-MM-DD.json. Extract all items with action=donate.
+
+      For each donation batch (group by food category for efficiency):
+      1. Filter config/food-bank-partners.yaml for partners that accept this category
+      2. Check memory MCP for partner weekly capacity already allocated this week
+         (key: "partner_allocation_{partner_id}_{YYYY-WW}")
+      3. Match to best available partner (prefer same-day or next-day pickup)
+      4. If no partner available: downgrade to markdown_75 and note why
+      5. Update memory MCP with new allocation
+
+      Generate output/donations/manifest-YYYY-MM-DD.json with full structured data.
+      Generate output/donations/manifest-YYYY-MM-DD.md as a printable driver manifest.
+
+      Include tax deduction estimates using retail_value × 0.25 (IRS enhanced deduction).
+    capabilities:
+      mutates_state: true
+      writes_files: true
+
+  generate-daily-report:
+    mode: agent
+    agent: impact-reporter
+    directive: |
+      Synthesize today's food waste reduction results into a clear daily report.
+
+      Read:
+        - data/actions/actions-YYYY-MM-DD.json
+        - output/donations/manifest-YYYY-MM-DD.json (if it exists)
+        - config/impact-factors.yaml
+        - data/ledger/impact-ledger.json
+
+      Calculate today's impact metrics:
+        - Food diverted from landfill = donated_kg + composted_kg
+        - Meals donated = donated_kg / impact_factors.meals_per_kg
+        - CO2 avoided = landfill_diverted_kg × impact_factors.co2_per_kg_landfill
+        - Revenue from markdowns (items marked down × avg_discount × avg_item_value)
+        - Donation tax deduction value
+        - Waste reduction rate = diverted / total_expiring × 100%
+
+      Check memory MCP for the 4-week rolling averages. Compare today vs. average.
+
+      Write output/reports/daily-YYYY-MM-DD.md with:
+        1. Headline: "X kg diverted, Y meals donated, $Z value recovered"
+        2. Breakdown table by action type (count, kg, value)
+        3. Comparison to 4-week average (up/down arrows)
+        4. Top 3 waste contributors by category today
+        5. Tomorrow's watch list (items moving to critical overnight)
+    capabilities:
+      mutates_state: false
+      writes_files: true
+
+  update-impact-ledger:
+    mode: command
+    command:
+      program: bash
+      args: ["-c", "scripts/update-ledger.sh"]
+      cwd_mode: project_root
+      timeout_secs: 60
+    capabilities:
+      mutates_state: true
+      writes_files: true
+
+  # ─── WEEKLY REPORT PHASES ──────────────────────────────────────────────
+
+  compile-weekly-report:
+    mode: agent
+    agent: impact-reporter
+    directive: |
+      Compile a comprehensive weekly waste reduction report.
+
+      Read all daily reports from output/reports/ for the past 7 days.
+      Read data/ledger/impact-ledger.json for cumulative totals.
+      Use memory MCP for 4-week trend data.
+
+      Compute weekly aggregates:
+        - Total kg diverted, meals donated, CO2 avoided
+        - Total value recovered (markdown + donation tax)
+        - Waste reduction rate for the week
+        - Week-over-week change vs. last week
+        - Category breakdown: which food types generated most waste
+
+      Include a Recommendations section with 3-5 actionable suggestions based on
+      the data (e.g., "Dairy in zone A is consistently expiring early — check
+      refrigeration calibration" or "Produce markdown at 4 days instead of 3 to
+      accelerate sales before donation window").
+
+      Write to output/reports/weekly-YYYY-WW.md (use ISO week number).
+    capabilities:
+      mutates_state: false
+      writes_files: true
+
+  # ─── DONATION AUDIT PHASES ─────────────────────────────────────────────
+
+  scan-donations:
+    mode: command
+    command:
+      program: bash
+      args: ["-c", "ls output/donations/manifest-*.json 2>/dev/null | sort | tail -14 | jq -s '.' > /tmp/donation-manifest-list.json && echo 'Scanned donation manifests' || echo 'No manifests found'"]
+      cwd_mode: project_root
+      timeout_secs: 30
+    capabilities:
+      mutates_state: false
+      writes_files: false
+
+  reconcile-donations:
+    mode: agent
+    agent: donation-coordinator
+    directive: |
+      Audit all donation manifests for the past 14 days. Load the manifest list
+      from /tmp/donation-manifest-list.json, then read each manifest file.
+
+      For each manifest, check:
+      1. Was a pickup confirmation recorded? Look for output/donations/confirmed-YYYY-MM-DD.json
+      2. If no confirmation found, flag as "unconfirmed" — these may be no-shows
+      3. Use memory MCP to check if partner PARTNER_ID has a pattern of no-shows
+         (key: "partner_noshow_{partner_id}")
+
+      Cross-reference total donated kg per partner against partner weekly capacity
+      commitments to detect any over-allocation errors.
+
+      Write a reconciliation report to output/reports/donation-audit-YYYY-MM-DD.json
+      with: confirmed count, unconfirmed count, no-show patterns, any allocation errors.
+    capabilities:
+      mutates_state: true
+      writes_files: true
+
+  compile-audit-report:
+    mode: agent
+    agent: impact-reporter
+    directive: |
+      Read output/reports/donation-audit-YYYY-MM-DD.json and produce a human-readable
+      donation accountability report at output/reports/donation-audit-YYYY-MM-DD.md.
+
+      Include:
+        - Summary: X of Y scheduled pickups confirmed (Z% pickup rate)
+        - Partner performance table (partner name, scheduled pickups, confirmed, rate)
+        - Flag partners with <80% pickup rate for follow-up
+        - Recommended partner review or removal if <60% over 30 days
+        - Total meals verifiably delivered vs. estimated
+    capabilities:
+      mutates_state: false
+      writes_files: true

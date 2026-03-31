@@ -1,0 +1,26 @@
+# Markdown discount tiers by days remaining to predicted spoilage
+# Applied when action = markdown
+tiers:
+  - days_remaining_max: 5
+    days_remaining_min: 4
+    discount_percent: 30
+    label: "SALE - 30% OFF"
+    display_color: "yellow"
+
+  - days_remaining_max: 3
+    days_remaining_min: 2
+    discount_percent: 50
+    label: "QUICK SALE - 50% OFF"
+    display_color: "orange"
+
+  - days_remaining_max: 1
+    days_remaining_min: 1
+    discount_percent: 75
+    label: "LAST DAY - 75% OFF"
+    display_color: "red"
+
+# Applied when donation is unavailable (action = markdown_75 override)
+donation_unavailable_discount_percent: 75
+
+# Minimum markdown price floor (never go below cost)
+minimum_price_floor_percent_of_cost: 10

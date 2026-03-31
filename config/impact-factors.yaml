@@ -1,0 +1,30 @@
+# Impact calculation factors for waste reduction reporting
+waste:
+  # CO2 equivalent avoided per kg of food diverted from landfill
+  # (methane avoidance — EPA factor for food in anaerobic landfill conditions)
+  co2_per_kg_landfill: 2.5   # kg CO2e per kg food
+
+  # Average weight of one meal (used to estimate meals donated)
+  kg_per_meal: 0.5
+
+  # IRS enhanced deduction multiplier for food donations (retail value basis)
+  # Businesses can deduct up to 2x cost basis; we use retail value × 0.25 as conservative estimate
+  donation_tax_deduction_rate: 0.25
+
+  # Average retail value per kg by category (for value recovery estimates)
+  avg_retail_value_per_kg:
+    dairy: 4.50
+    produce: 3.00
+    bakery: 5.50
+    meat-seafood: 12.00
+    deli-prepared: 8.00
+    frozen: 7.00
+    pantry: 3.50
+
+  # Composting CO2 benefit vs landfill (composting produces CO2 not CH4, so less warming impact)
+  # Net benefit = landfill_factor - composting_factor
+  co2_per_kg_compost: 0.5    # kg CO2e per kg (composting still has some emissions)
+
+reporting:
+  rolling_average_weeks: 4
+  waste_reduction_target_percent: 80   # Target: divert 80% of expiring food from landfill

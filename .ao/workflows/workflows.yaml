@@ -1,0 +1,33 @@
+default_workflow_ref: daily-waste-scan
+
+workflows:
+  - id: daily-waste-scan
+    name: "Daily Food Waste Scan"
+    description: "Daily pipeline — scan inventory, predict spoilage, route actions, coordinate donations, generate report"
+    phases:
+      - scan-inventory
+      - categorize-urgency
+      - predict-spoilage
+      - route-actions:
+          on_verdict:
+            rework:
+              target: predict-spoilage
+          max_rework_attempts: 2
+      - coordinate-donations
+      - generate-daily-report
+      - update-impact-ledger
+
+  - id: weekly-impact-report
+    name: "Weekly Impact Report"
+    description: "Weekly aggregate report with trends and recommendations"
+    phases:
+      - scan-inventory
+      - compile-weekly-report
+
+  - id: donation-audit
+    name: "Donation Audit"
+    description: "Reconcile past donation manifests, verify pickups, flag no-shows"
+    phases:
+      - scan-donations
+      - reconcile-donations
+      - compile-audit-report

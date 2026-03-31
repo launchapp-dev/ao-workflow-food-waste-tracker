@@ -1,0 +1,67 @@
+partners:
+  - id: city-harvest
+    name: "City Harvest Food Bank"
+    contact:
+      name: "Maria Santos"
+      phone: "555-0101"
+      email: "donations@cityharvest.example.org"
+    address: "1420 Community Blvd, Suite 100"
+    accepted_categories:
+      - dairy
+      - produce
+      - bakery
+      - pantry
+      - deli-prepared
+      - meat-seafood
+    weekly_capacity_kg: 500
+    pickup_schedule:
+      days: [Monday, Wednesday, Friday]
+      time_window: "08:00-12:00"
+    min_batch_kg: 5
+    max_batch_kg: 200
+    cold_chain_vehicle: true
+    notes: "Preferred partner for dairy and produce. Will accept same-day calls before 10 AM."
+
+  - id: neighborhood-pantry
+    name: "Neighborhood Community Pantry"
+    contact:
+      name: "James Okafor"
+      phone: "555-0202"
+      email: "james@neighborhoodpantry.example.org"
+    address: "88 Main Street"
+    accepted_categories:
+      - bakery
+      - pantry
+      - produce
+    weekly_capacity_kg: 200
+    pickup_schedule:
+      days: [Tuesday, Thursday, Saturday]
+      time_window: "09:00-14:00"
+    min_batch_kg: 2
+    max_batch_kg: 100
+    cold_chain_vehicle: false
+    notes: "No refrigerated vehicle — do not route dairy, meat, or deli items here."
+
+  - id: meals-on-wheels-district
+    name: "Meals on Wheels District Kitchen"
+    contact:
+      name: "Linda Chen"
+      phone: "555-0303"
+      email: "kitchen@mowdistrict.example.org"
+    address: "305 Elder Care Drive"
+    accepted_categories:
+      - dairy
+      - produce
+      - bakery
+      - meat-seafood
+      - deli-prepared
+      - pantry
+      - frozen
+    weekly_capacity_kg: 800
+    pickup_schedule:
+      days: [Monday, Tuesday, Wednesday, Thursday, Friday]
+      time_window: "06:00-09:00"
+    min_batch_kg: 10
+    max_batch_kg: 400
+    cold_chain_vehicle: true
+    notes: "Highest capacity. Accepts frozen and meat. Early morning pickups only — schedule night before."

@@ -1,0 +1,63 @@
+{
+  "ledger_version": "1.0",
+  "store_id": "STORE-001",
+  "inception_date": "2026-01-01",
+  "cumulative": {
+    "total_items_processed": 1847,
+    "food_diverted_kg": 892.4,
+    "meals_donated": 1423,
+    "co2_avoided_kg": 2230.9,
+    "value_recovered_usd": 4218.75,
+    "markdown_revenue_usd": 3102.50,
+    "donation_tax_value_usd": 1116.25,
+    "waste_reduction_rate_percent": 76.3
+  },
+  "weekly_summaries": [
+    {
+      "week": "2026-W09",
+      "items_processed": 142,
+      "food_diverted_kg": 68.2,
+      "meals_donated": 109,
+      "co2_avoided_kg": 170.5,
+      "value_recovered_usd": 322.40,
+      "waste_reduction_rate_percent": 74.1
+    },
+    {
+      "week": "2026-W10",
+      "items_processed": 158,
+      "food_diverted_kg": 74.5,
+      "meals_donated": 118,
+      "co2_avoided_kg": 186.3,
+      "value_recovered_usd": 349.80,
+      "waste_reduction_rate_percent": 75.8
+    },
+    {
+      "week": "2026-W11",
+      "items_processed": 163,
+      "food_diverted_kg": 79.1,
+      "meals_donated": 126,
+      "co2_avoided_kg": 197.7,
+      "value_recovered_usd": 371.20,
+      "waste_reduction_rate_percent": 77.2
+    },
+    {
+      "week": "2026-W12",
+      "items_processed": 171,
+      "food_diverted_kg": 81.3,
+      "meals_donated": 131,
+      "co2_avoided_kg": 203.3,
+      "value_recovered_usd": 389.50,
+      "waste_reduction_rate_percent": 78.1
+    },
+    {
+      "week": "2026-W13",
+      "items_processed": 169,
+      "food_diverted_kg": 82.6,
+      "meals_donated": 134,
+      "co2_avoided_kg": 206.5,
+      "value_recovered_usd": 401.10,
+      "waste_reduction_rate_percent": 79.0
+    }
+  ],
+  "daily_entries": []
+}

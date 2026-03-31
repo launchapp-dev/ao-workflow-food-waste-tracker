@@ -1,0 +1,203 @@
+{
+  "log_period": {
+    "from": "2026-03-24T00:00:00Z",
+    "to": "2026-03-31T05:00:00Z"
+  },
+  "zones": {
+    "A": {
+      "description": "Refrigerated dairy display",
+      "target_temp_celsius": 4,
+      "readings": [
+        {"timestamp": "2026-03-24T00:00:00Z", "temp_celsius": 4.1},
+        {"timestamp": "2026-03-24T06:00:00Z", "temp_celsius": 4.3},
+        {"timestamp": "2026-03-24T12:00:00Z", "temp_celsius": 5.1},
+        {"timestamp": "2026-03-24T18:00:00Z", "temp_celsius": 4.8},
+        {"timestamp": "2026-03-25T00:00:00Z", "temp_celsius": 4.2},
+        {"timestamp": "2026-03-25T06:00:00Z", "temp_celsius": 4.4},
+        {"timestamp": "2026-03-25T12:00:00Z", "temp_celsius": 4.6},
+        {"timestamp": "2026-03-25T18:00:00Z", "temp_celsius": 4.9},
+        {"timestamp": "2026-03-26T00:00:00Z", "temp_celsius": 4.1},
+        {"timestamp": "2026-03-26T06:00:00Z", "temp_celsius": 4.2},
+        {"timestamp": "2026-03-26T12:00:00Z", "temp_celsius": 7.8},
+        {"timestamp": "2026-03-26T18:00:00Z", "temp_celsius": 6.5},
+        {"timestamp": "2026-03-27T00:00:00Z", "temp_celsius": 4.3},
+        {"timestamp": "2026-03-27T06:00:00Z", "temp_celsius": 4.1},
+        {"timestamp": "2026-03-27T12:00:00Z", "temp_celsius": 4.4},
+        {"timestamp": "2026-03-27T18:00:00Z", "temp_celsius": 4.6},
+        {"timestamp": "2026-03-28T00:00:00Z", "temp_celsius": 4.0},
+        {"timestamp": "2026-03-28T06:00:00Z", "temp_celsius": 4.2},
+        {"timestamp": "2026-03-28T12:00:00Z", "temp_celsius": 4.5},
+        {"timestamp": "2026-03-28T18:00:00Z", "temp_celsius": 4.7},
+        {"timestamp": "2026-03-29T00:00:00Z", "temp_celsius": 4.1},
+        {"timestamp": "2026-03-29T06:00:00Z", "temp_celsius": 4.3},
+        {"timestamp": "2026-03-29T12:00:00Z", "temp_celsius": 4.6},
+        {"timestamp": "2026-03-29T18:00:00Z", "temp_celsius": 4.8},
+        {"timestamp": "2026-03-30T00:00:00Z", "temp_celsius": 4.1},
+        {"timestamp": "2026-03-30T06:00:00Z", "temp_celsius": 4.4},
+        {"timestamp": "2026-03-30T12:00:00Z", "temp_celsius": 4.9},
+        {"timestamp": "2026-03-30T18:00:00Z", "temp_celsius": 4.7},
+        {"timestamp": "2026-03-31T00:00:00Z", "temp_celsius": 4.2}
+      ],
+      "anomalies": [
+        {"timestamp": "2026-03-26T12:00:00Z", "duration_hours": 6, "peak_temp_celsius": 7.8, "cause": "Door seal inspection — technician left door ajar during PM check"}
+      ]
+    },
+    "B": {
+      "description": "Produce misting display",
+      "target_temp_celsius": 7,
+      "readings": [
+        {"timestamp": "2026-03-24T00:00:00Z", "temp_celsius": 7.2},
+        {"timestamp": "2026-03-24T06:00:00Z", "temp_celsius": 7.5},
+        {"timestamp": "2026-03-24T12:00:00Z", "temp_celsius": 8.1},
+        {"timestamp": "2026-03-24T18:00:00Z", "temp_celsius": 8.3},
+        {"timestamp": "2026-03-25T00:00:00Z", "temp_celsius": 7.4},
+        {"timestamp": "2026-03-25T06:00:00Z", "temp_celsius": 7.6},
+        {"timestamp": "2026-03-25T12:00:00Z", "temp_celsius": 8.5},
+        {"timestamp": "2026-03-25T18:00:00Z", "temp_celsius": 8.7},
+        {"timestamp": "2026-03-26T00:00:00Z", "temp_celsius": 7.3},
+        {"timestamp": "2026-03-26T06:00:00Z", "temp_celsius": 7.8},
+        {"timestamp": "2026-03-26T12:00:00Z", "temp_celsius": 10.2},
+        {"timestamp": "2026-03-26T18:00:00Z", "temp_celsius": 9.5},
+        {"timestamp": "2026-03-27T00:00:00Z", "temp_celsius": 7.6},
+        {"timestamp": "2026-03-27T06:00:00Z", "temp_celsius": 7.4},
+        {"timestamp": "2026-03-27T12:00:00Z", "temp_celsius": 8.2},
+        {"timestamp": "2026-03-27T18:00:00Z", "temp_celsius": 8.4},
+        {"timestamp": "2026-03-28T00:00:00Z", "temp_celsius": 7.2},
+        {"timestamp": "2026-03-28T06:00:00Z", "temp_celsius": 7.5},
+        {"timestamp": "2026-03-28T12:00:00Z", "temp_celsius": 8.0},
+        {"timestamp": "2026-03-28T18:00:00Z", "temp_celsius": 8.2},
+        {"timestamp": "2026-03-29T00:00:00Z", "temp_celsius": 7.3},
+        {"timestamp": "2026-03-29T06:00:00Z", "temp_celsius": 7.7},
+        {"timestamp": "2026-03-29T12:00:00Z", "temp_celsius": 8.6},
+        {"timestamp": "2026-03-29T18:00:00Z", "temp_celsius": 8.4},
+        {"timestamp": "2026-03-30T00:00:00Z", "temp_celsius": 7.4},
+        {"timestamp": "2026-03-30T06:00:00Z", "temp_celsius": 7.6},
+        {"timestamp": "2026-03-30T12:00:00Z", "temp_celsius": 8.3},
+        {"timestamp": "2026-03-30T18:00:00Z", "temp_celsius": 8.1},
+        {"timestamp": "2026-03-31T00:00:00Z", "temp_celsius": 7.5}
+      ],
+      "anomalies": [
+        {"timestamp": "2026-03-26T12:00:00Z", "duration_hours": 6, "peak_temp_celsius": 10.2, "cause": "Same inspection event as zone A — adjacent units"}
+      ]
+    },
+    "C": {
+      "description": "Bakery ambient display",
+      "target_temp_celsius": 20,
+      "readings": [
+        {"timestamp": "2026-03-24T00:00:00Z", "temp_celsius": 19.5},
+        {"timestamp": "2026-03-24T12:00:00Z", "temp_celsius": 22.1},
+        {"timestamp": "2026-03-25T00:00:00Z", "temp_celsius": 19.8},
+        {"timestamp": "2026-03-25T12:00:00Z", "temp_celsius": 21.9},
+        {"timestamp": "2026-03-26T00:00:00Z", "temp_celsius": 20.1},
+        {"timestamp": "2026-03-26T12:00:00Z", "temp_celsius": 22.4},
+        {"timestamp": "2026-03-27T00:00:00Z", "temp_celsius": 19.9},
+        {"timestamp": "2026-03-27T12:00:00Z", "temp_celsius": 21.5},
+        {"timestamp": "2026-03-28T00:00:00Z", "temp_celsius": 20.0},
+        {"timestamp": "2026-03-28T12:00:00Z", "temp_celsius": 21.8},
+        {"timestamp": "2026-03-29T00:00:00Z", "temp_celsius": 19.7},
+        {"timestamp": "2026-03-29T12:00:00Z", "temp_celsius": 22.0},
+        {"timestamp": "2026-03-30T00:00:00Z", "temp_celsius": 20.2},
+        {"timestamp": "2026-03-30T12:00:00Z", "temp_celsius": 21.6},
+        {"timestamp": "2026-03-31T00:00:00Z", "temp_celsius": 20.1}
+      ],
+      "anomalies": []
+    },
+    "D": {
+      "description": "Meat and seafood refrigerated case",
+      "target_temp_celsius": 2,
+      "readings": [
+        {"timestamp": "2026-03-24T00:00:00Z", "temp_celsius": 1.9},
+        {"timestamp": "2026-03-24T06:00:00Z", "temp_celsius": 2.1},
+        {"timestamp": "2026-03-24T12:00:00Z", "temp_celsius": 2.4},
+        {"timestamp": "2026-03-24T18:00:00Z", "temp_celsius": 2.3},
+        {"timestamp": "2026-03-25T00:00:00Z", "temp_celsius": 2.0},
+        {"timestamp": "2026-03-25T06:00:00Z", "temp_celsius": 2.2},
+        {"timestamp": "2026-03-25T12:00:00Z", "temp_celsius": 2.5},
+        {"timestamp": "2026-03-25T18:00:00Z", "temp_celsius": 2.4},
+        {"timestamp": "2026-03-26T00:00:00Z", "temp_celsius": 1.8},
+        {"timestamp": "2026-03-26T06:00:00Z", "temp_celsius": 2.0},
+        {"timestamp": "2026-03-26T12:00:00Z", "temp_celsius": 4.2},
+        {"timestamp": "2026-03-26T18:00:00Z", "temp_celsius": 3.5},
+        {"timestamp": "2026-03-27T00:00:00Z", "temp_celsius": 2.1},
+        {"timestamp": "2026-03-27T06:00:00Z", "temp_celsius": 1.9},
+        {"timestamp": "2026-03-27T12:00:00Z", "temp_celsius": 2.3},
+        {"timestamp": "2026-03-27T18:00:00Z", "temp_celsius": 2.2},
+        {"timestamp": "2026-03-28T00:00:00Z", "temp_celsius": 1.9},
+        {"timestamp": "2026-03-28T06:00:00Z", "temp_celsius": 2.1},
+        {"timestamp": "2026-03-28T12:00:00Z", "temp_celsius": 2.4},
+        {"timestamp": "2026-03-28T18:00:00Z", "temp_celsius": 2.3},
+        {"timestamp": "2026-03-29T00:00:00Z", "temp_celsius": 2.0},
+        {"timestamp": "2026-03-29T06:00:00Z", "temp_celsius": 2.2},
+        {"timestamp": "2026-03-29T12:00:00Z", "temp_celsius": 2.5},
+        {"timestamp": "2026-03-29T18:00:00Z", "temp_celsius": 2.3},
+        {"timestamp": "2026-03-30T00:00:00Z", "temp_celsius": 2.1},
+        {"timestamp": "2026-03-30T06:00:00Z", "temp_celsius": 2.3},
+        {"timestamp": "2026-03-30T12:00:00Z", "temp_celsius": 2.6},
+        {"timestamp": "2026-03-30T18:00:00Z", "temp_celsius": 2.4},
+        {"timestamp": "2026-03-31T00:00:00Z", "temp_celsius": 2.0}
+      ],
+      "anomalies": [
+        {"timestamp": "2026-03-26T12:00:00Z", "duration_hours": 6, "peak_temp_celsius": 4.2, "cause": "Same inspection event — cold chain integrity review needed for meat items stored during this window"}
+      ]
+    },
+    "E": {
+      "description": "Deli prepared foods cold case",
+      "target_temp_celsius": 4,
+      "readings": [
+        {"timestamp": "2026-03-24T00:00:00Z", "temp_celsius": 4.0},
+        {"timestamp": "2026-03-24T12:00:00Z", "temp_celsius": 4.5},
+        {"timestamp": "2026-03-25T00:00:00Z", "temp_celsius": 4.1},
+        {"timestamp": "2026-03-25T12:00:00Z", "temp_celsius": 4.6},
+        {"timestamp": "2026-03-26T00:00:00Z", "temp_celsius": 4.0},
+        {"timestamp": "2026-03-26T12:00:00Z", "temp_celsius": 4.7},
+        {"timestamp": "2026-03-27T00:00:00Z", "temp_celsius": 4.2},
+        {"timestamp": "2026-03-27T12:00:00Z", "temp_celsius": 4.4},
+        {"timestamp": "2026-03-28T00:00:00Z", "temp_celsius": 4.1},
+        {"timestamp": "2026-03-28T12:00:00Z", "temp_celsius": 4.5},
+        {"timestamp": "2026-03-29T00:00:00Z", "temp_celsius": 4.0},
+        {"timestamp": "2026-03-29T12:00:00Z", "temp_celsius": 4.6},
+        {"timestamp": "2026-03-30T00:00:00Z", "temp_celsius": 4.1},
+        {"timestamp": "2026-03-30T12:00:00Z", "temp_celsius": 4.4},
+        {"timestamp": "2026-03-31T00:00:00Z", "temp_celsius": 4.0}
+      ],
+      "anomalies": []
+    },
+    "F": {
+      "description": "Frozen food cases",
+      "target_temp_celsius": -18,
+      "readings": [
+        {"timestamp": "2026-03-24T00:00:00Z", "temp_celsius": -18.2},
+        {"timestamp": "2026-03-24T12:00:00Z", "temp_celsius": -17.8},
+        {"timestamp": "2026-03-25T00:00:00Z", "temp_celsius": -18.1},
+        {"timestamp": "2026-03-25T12:00:00Z", "temp_celsius": -17.9},
+        {"timestamp": "2026-03-26T00:00:00Z", "temp_celsius": -18.0},
+        {"timestamp": "2026-03-26T12:00:00Z", "temp_celsius": -17.7},
+        {"timestamp": "2026-03-27T00:00:00Z", "temp_celsius": -18.3},
+        {"timestamp": "2026-03-27T12:00:00Z", "temp_celsius": -18.0},
+        {"timestamp": "2026-03-28T00:00:00Z", "temp_celsius": -18.1},
+        {"timestamp": "2026-03-28T12:00:00Z", "temp_celsius": -17.8},
+        {"timestamp": "2026-03-29T00:00:00Z", "temp_celsius": -18.2},
+        {"timestamp": "2026-03-29T12:00:00Z", "temp_celsius": -17.9},
+        {"timestamp": "2026-03-30T00:00:00Z", "temp_celsius": -18.0},
+        {"timestamp": "2026-03-30T12:00:00Z", "temp_celsius": -17.8},
+        {"timestamp": "2026-03-31T00:00:00Z", "temp_celsius": -18.1}
+      ],
+      "anomalies": []
+    },
+    "G": {
+      "description": "Ambient pantry shelving",
+      "target_temp_celsius": 18,
+      "readings": [
+        {"timestamp": "2026-03-24T12:00:00Z", "temp_celsius": 19.2},
+        {"timestamp": "2026-03-25T12:00:00Z", "temp_celsius": 19.5},
+        {"timestamp": "2026-03-26T12:00:00Z", "temp_celsius": 20.1},
+        {"timestamp": "2026-03-27T12:00:00Z", "temp_celsius": 19.8},
+        {"timestamp": "2026-03-28T12:00:00Z", "temp_celsius": 19.4},
+        {"timestamp": "2026-03-29T12:00:00Z", "temp_celsius": 19.9},
+        {"timestamp": "2026-03-30T12:00:00Z", "temp_celsius": 20.0},
+        {"timestamp": "2026-03-31T00:00:00Z", "temp_celsius": 19.3}
+      ],
+      "anomalies": []
+    }
+  }
+}

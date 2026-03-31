@@ -1,0 +1,10 @@
+schedules:
+  - id: daily-scan
+    cron: "0 6 * * *"
+    workflow_ref: daily-waste-scan
+    enabled: true
+
+  - id: weekly-report
+    cron: "0 8 * * 1"
+    workflow_ref: weekly-impact-report
+    enabled: true

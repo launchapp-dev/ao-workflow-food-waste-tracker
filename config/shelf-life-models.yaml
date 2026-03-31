@@ -1,0 +1,77 @@
+categories:
+  dairy:
+    typical_shelf_life_days:
+      min: 7
+      max: 14
+    optimal_temp_celsius: 4
+    temp_threshold_celsius: 4
+    temperature_sensitivity_factor: 4.0   # hours of shelf life lost per hour above threshold
+    donation_eligible: true
+    donation_min_days_remaining: 1
+    cold_chain_required: true
+
+  produce:
+    typical_shelf_life_days:
+      min: 3
+      max: 10
+    optimal_temp_celsius: 7
+    temp_threshold_celsius: 10
+    temperature_sensitivity_factor: 2.0
+    donation_eligible: true
+    donation_min_days_remaining: 0.5
+    cold_chain_required: false
+
+  bakery:
+    typical_shelf_life_days:
+      min: 2
+      max: 5
+    optimal_temp_celsius: 20
+    temp_threshold_celsius: 30
+    temperature_sensitivity_factor: 1.5
+    donation_eligible: true
+    donation_min_days_remaining: 0
+    cold_chain_required: false
+
+  meat-seafood:
+    typical_shelf_life_days:
+      min: 3
+      max: 7
+    optimal_temp_celsius: 2
+    temp_threshold_celsius: 2
+    temperature_sensitivity_factor: 6.0
+    donation_eligible: true
+    donation_min_days_remaining: 1
+    cold_chain_required: true
+
+  deli-prepared:
+    typical_shelf_life_days:
+      min: 1
+      max: 3
+    optimal_temp_celsius: 4
+    temp_threshold_celsius: 4
+    temperature_sensitivity_factor: 5.0
+    donation_eligible: true
+    donation_min_days_remaining: 0
+    cold_chain_required: true
+
+  frozen:
+    typical_shelf_life_days:
+      min: 30
+      max: 180
+    optimal_temp_celsius: -18
+    temp_threshold_celsius: -15
+    temperature_sensitivity_factor: 8.0
+    donation_eligible: true
+    donation_min_days_remaining: 7
+    cold_chain_required: true
+
+  pantry:
+    typical_shelf_life_days:
+      min: 90
+      max: 365
+    optimal_temp_celsius: 18
+    temp_threshold_celsius: 30
+    temperature_sensitivity_factor: 0.5
+    donation_eligible: true
+    donation_min_days_remaining: 30
+    cold_chain_required: false
